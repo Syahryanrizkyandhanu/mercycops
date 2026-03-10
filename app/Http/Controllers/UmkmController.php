@@ -84,7 +84,12 @@ class UmkmController extends Controller
             'updated_at' => now()
         ]);
 
-        return redirect()->back()->with('success',$token);
+        return redirect()->back()->with('data_umkm',[
+        'nama' => $request->nama,
+        'nama_usaha' => $request->nama_usaha,
+        'alamat' => $request->alamat,
+        'token' => $token
+        ]);
     }
 
     // halaman cek UMKM (form)
@@ -99,16 +104,17 @@ class UmkmController extends Controller
         $keyword = $request->keyword;
 
         $data = DB::table('umkm')
-            ->where('nik',$keyword)
-            ->orWhere('nama','like','%'.$keyword.'%')
-            ->orWhere('nama_usaha','like','%'.$keyword.'%')
+            ->where('nik', $keyword)
+            ->orWhere('nama', 'like', '%'.$keyword.'%')
+            ->orWhere('nama_usaha', 'like', '%'.$keyword.'%')
             ->first();
 
- 
-           if($data){
-            return back()->with('success',$data->token);
+        if($data){
+            return back()->with('data_umkm', $data);
         }else{
-            return back()->with('error',"Data UMKM tidak ditemukan");
+            return back()->with('error',"Data tidak ditemukan");
         }
     }
+    
+    
 }

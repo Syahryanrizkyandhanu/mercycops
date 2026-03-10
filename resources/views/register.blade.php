@@ -34,33 +34,36 @@
 
             <div class="row justify-content-center">
                 <div class="col-lg-10">
-                    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-                    @if(session('success'))
-                    <div class="alert alert-success mt-3">
-                    Nomor UMKM Anda: <b>{{ session('success') }}</b>
-                    </div>
-                    @endif
-
-                    @if(session('error'))
-                    <div class="alert alert-danger mt-3">
-                    {{ session('error') }}
-                    </div>
-                    @endif
-
                     <div class="card shadow">
                         <div class="card-body text-dark">
-                            @if(session('success'))
-                                <script>
-                                    Swal.fire({
-                                        title: "Pendaftaran Berhasil!",
-                                        text: "Nomor UMKM Anda: {{ session('success') }}",
-                                        icon: "success",
-                                        confirmButtonText: "OK"
-                                    });
-                                </script>
-                            @endif
+                            <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+                            @if(session('data_umkm'))
+                            <script>
 
+                            let data = @json(session('data_umkm'));
+
+                            Swal.fire({
+                                title: "DATA UMKM TERDAFTAR",
+                                background:"#ffffff",
+                                html: `
+                                    <b>DINKOPUMDAG KOTA SURABAYA</b>
+                                    <hr>
+                                        <b>Nama :</b> ${data.nama} <br>
+                                        <b>Nama Usaha :</b> ${data.nama_usaha} <br>
+                                        <b>Alamat :</b> ${data.alamat}
+                                    <hr>
+                                    <center>
+                                        <b>Nomor UMKM</b><br>
+                                        <h3>${data.token}</h3>
+                                    </center>
+                                    <hr>
+                                    <center>✔ Status : Terdaftar</center>
+                                `,
+                                icon: "success",
+                                confirmButtonText: "Tutup"
+                            });
+                            </script>
+                            @endif
                             <form action="/daftar-umkm" method="POST" class="contact-form text-dark">
                                 @csrf
 
@@ -88,7 +91,7 @@
                                             oninput="this.value = this.value.toUpperCase();"
                                             id="nama"
                                             required
-                                            class="form-control"
+                                            class="form-control text-dark"
                                             placeholder="NAMA KTP">
                                     </div>
 
@@ -99,7 +102,7 @@
                                             name="alamat"
                                             oninput="this.value = this.value.toUpperCase();"
                                             required
-                                            class="form-control"
+                                            class="form-control text-dark"
                                             placeholder="ALAMAT KTP">
                                     </div>
 
@@ -110,7 +113,7 @@
                                             name="nama_usaha"
                                             oninput="this.value = this.value.toUpperCase();"
                                             required
-                                            class="form-control"
+                                            class="form-control text-dark"
                                             placeholder="NAMA USAHA">
                                     </div>
 
@@ -141,7 +144,7 @@
                                     <!-- Status Rumah -->
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label">Status Rumah</label>
-                                        <select name="status_rumah" class="form-control">
+                                        <select name="status_rumah" class="form-control text-dark">
                                             <option value="">Pilih</option>
                                             <option value="Milik Sendiri">Milik Sendiri</option>
                                             <option value="Milik Orang Tua/Wali">Milik Orang Tua/Wali</option>
@@ -435,61 +438,61 @@
                                     <!-- Jenis Mesin -->
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label">Jenis Mesin</label>
-                                        <input type="text" name="jenis_mesin" class="form-control">
+                                        <input type="text" name="jenis_mesin" class="form-control text-dark">
                                     </div>
 
                                     <!-- Jumlah Mesin -->
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label">Jumlah Mesin</label>
-                                        <input type="number" name="jumlah_mesin" class="form-control">
+                                        <input type="number" name="jumlah_mesin" class="form-control text-dark">
                                     </div>
 
                                     <!-- Bahan Bakar -->
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label">Bahan Bakar</label>
-                                        <input type="text" name="bahan_bakar" class="form-control">
+                                        <input type="text" name="bahan_bakar" class="form-control text-dark">
                                     </div>
 
                                     <!-- Intensitas -->
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label">Intensitas Produksi</label>
-                                        <input type="text" name="intensitas_produksi" class="form-control">
+                                        <input type="text" name="intensitas_produksi" class="form-control text-dark">
                                     </div>
 
                                     <!-- Volume -->
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label">Volume Produksi</label>
-                                        <input type="text" name="volume_produksi" class="form-control">
+                                        <input type="text" name="volume_produksi" class="form-control text-dark">
                                     </div>
 
                                     <!-- Komoditas -->
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label">Komoditas</label>
-                                        <input type="text" name="komoditas" class="form-control">
+                                        <input type="text" name="komoditas" class="form-control text-dark">
                                     </div>
 
                                     <!-- Kebutuhan -->
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label">Jumlah Kebutuhan per Bulan</label>
-                                        <input type="text" name="kebutuhan_bulanan" class="form-control">
+                                        <input type="text" name="kebutuhan_bulanan" class="form-control text-dark">
                                     </div>
 
                                     <!-- Modal -->
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label">Jumlah Modal Usaha</label>
-                                        <input type="number" name="modal_usaha" class="form-control">
+                                        <input type="number" name="modal_usaha" class="form-control text-dark">
                                     </div>
 
                                     <!-- Sumber Modal -->
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label">Sumber Permodalan</label>
-                                        <input type="text" name="sumber_permodalan" class="form-control">
+                                        <input type="text" name="sumber_permodalan" class="form-control text-dark">
                                     </div>
 
                                     <!-- Jenis Modal -->
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label">Jenis Permodalan</label>
-                                        <input type="text" name="jenis_permodalan" class="form-control">
+                                        <input type="text" name="jenis_permodalan" class="form-control text-dark">
                                     </div>
 
                                 </div>
