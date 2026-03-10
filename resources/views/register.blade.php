@@ -53,7 +53,7 @@
                             @if(session('success'))
                                 <script>
                                     Swal.fire({
-                                        title: "Pendaftaran Sukses!",
+                                        title: "Pendaftaran Berhasil!",
                                         text: "Nomor UMKM Anda: {{ session('success') }}",
                                         icon: "success",
                                         confirmButtonText: "OK"
